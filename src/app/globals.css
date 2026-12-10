@@ -1,228 +1,801 @@
-/* ==========================================================================
-   SELLO — Sistema visual con Tailwind CSS v3
-   Mobile-first, cada comercio inyecta --brand / --accent.
-   ========================================================================== */
-
-/* 1. Reset y base -------------------------------------------------------- */
 @tailwind base;
-
-/* 2. Componentes y utilidades ---------------------------------------- */
 @tailwind components;
-/* 3. Utilities (clases como bg-, text-, gap-, etc.) ----------------- */
 @tailwind utilities;
 
 /* ==========================================================================
-   Variables CSS personalizadas (paleta del diseño original)
+   SELLO — Tokens del sistema visual (Google Stitch)
+   Expuestos como variables CSS para usos puntuales (pases, carteles, etc.).
    ========================================================================== */
 
 :root {
   --brand-plum: #311834;
-  --brand-crimson: #9E1935;
-  --whatsapp-green: #1B6A5A;
-  --light-primary: #7A0022;
-  --light-on-primary: #FFFFFF;
-  --light-primary-container: #9E1935;
-  --light-on-primary-container: #FFFFFF;
+  --brand-crimson: #9e1935;
+  --whatsapp-green: #1b6a5a;
+
+  --light-primary: #7a0022;
+  --light-on-primary: #ffffff;
+  --light-primary-container: #9e1935;
   --light-secondary: #735474;
-  --light-on-secondary: #FFFFFF;
-  --light-secondary-container: #FED6FC;
-  --light-on-secondary-container: #412744;
+  --light-secondary-container: #fed6fc;
   --light-tertiary: #004237;
-  --light-on-tertiary: #FFFFFF;
-  --light-tertiary-container: #005C4D;
-  --light-on-tertiary-container: #FFFFFF;
-  --light-error: #BA1A1A;
-  --light-on-error: #FFFFFF;
-  --light-error-container: #FFDAD6;
-  --light-on-error-container: #93000A;
-  --light-background: #FFF8F7;
+  --light-tertiary-container: #005c4d;
+  --light-background: #fff8f7;
   --light-on-background: #251819;
-  --light-surface: #FFF8F7;
-  --light-surface-dim: #EDD4D5;
-  --light-surface-bright: #FFFFFF;
-  --light-surface-container-lowest: #FFFFFF;
-  --light-surface-container-low: #FFF0F0;
-  --light-surface-container: #FFE9E9;
-  --light-surface-container-high: #FBE2E3;
-  --light-surface-container-highest: #F6DDDD;
+  --light-surface: #fff8f7;
+  --light-surface-container-lowest: #ffffff;
+  --light-surface-container-low: #fff0f0;
+  --light-surface-container: #ffe9e9;
+  --light-surface-container-high: #fbe2e3;
+  --light-surface-container-highest: #f6dddd;
   --light-on-surface: #251819;
-  --light-surface-variant: #FDDADB;
   --light-on-surface-variant: #594142;
-  --light-outline: #8C7071;
-  --light-outline-variant: #E0BFC0;
-  --light-inverse-surface: #3C2D2D;
-  --light-inverse-on-surface: #FFECEC;
-  --light-inverse-primary: #FFB2B7;
-  --dark-primary: #FFB2B7;
-  --dark-on-primary: #67001B;
-  --dark-primary-container: #9E1935;
-  --dark-on-primary-container: #FFFFFF;
-  --dark-secondary: #E0BBE0;
-  --dark-on-secondary: #412744;
-  --dark-secondary-container: #5C3F5E;
-  --dark-on-secondary-container: #FED6FC;
-  --dark-tertiary: #8BD4C1;
-  --dark-on-tertiary: #00382E;
-  --dark-tertiary-container: #005C4D;
-  --dark-on-tertiary-container: #FFFFFF;
-  --dark-error: #FFB4AB;
-  --dark-on-error: #690005;
-  --dark-error-container: #93000A;
-  --dark-on-error-container: #FFDAD6;
-  --dark-background: #1C1011;
-  --dark-on-background: #F6DDDD;
-  --dark-surface: #1C1011;
-  --dark-surface-dim: #1C1011;
-  --dark-surface-bright: #453536;
-  --dark-surface-container-lowest: #170B0C;
-  --dark-surface-container-low: #251819;
-  --dark-surface-container: #2A1C1D;
+  --light-outline: #8c7071;
+  --light-outline-variant: #e0bfc0;
+  --light-error: #ba1a1a;
+
+  --dark-background: #1c1011;
+  --dark-surface: #1c1011;
+  --dark-surface-container: #2a1c1d;
   --dark-surface-container-high: #352627;
-  --dark-surface-container-highest: #403132;
-  --dark-on-surface: #F6DDDD;
-  --dark-surface-variant: #594142;
-  --dark-on-surface-variant: #E0BFC0;
-  --dark-outline: #A7898B;
+  --dark-on-surface: #f6dddd;
+  --dark-on-surface-variant: #e0bfc0;
   --dark-outline-variant: #594142;
-  --dark-inverse-surface: #F6DDDD;
-  --dark-inverse-on-surface: #3C2D2D;
-  --dark-inverse-primary: #B12941;
+  --dark-primary: #ffb2b7;
+  --dark-error: #ffb4ab;
+
+  /* Alias heredados del sistema anterior (compatibilidad) */
+  --line: var(--light-outline-variant);
 }
 
-/* --- Tipografía y escalas personalizadas ------------------------------ */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-/* Headline y body usando las fuentes del diseño */
-html {
-  font-family: 'Red Hat Text', 'Instrument Sans', 'Spline Sans Mono', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  body {
+    background-color: var(--light-background);
+    color: var(--light-on-background);
+    font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
 }
 
-/* Clases helper para los tokens del diseño */
-.headline { font-family: 'Red Hat Text', sans-serif; font-weight: 700; }
-.body { font-family: 'Instrument Sans', sans-serif; font-weight: 400; }
-.label { font-family: 'Instrument Sans', sans-serif; font-weight: 600; }
-
-/* Tamaños de texto correspondientes al diseño */
-.text-headline-lg-mobile { font-size: 26px; line-height: 32px; letter-spacing: -0.25px; font-weight: 700; }
-.text-display-lg { font-size: 40px; line-height: 46px; letter-spacing: -0.5px; fontWeight: 700; }
-.text-display-lg-mobile { font-size: 30px; line-height: 36px; letter-spacing: -0.25px; fontWeight: 700; }
-.text-headline-lg { font-size: 34px; lineHeight: 40px; letter-spacing: -0.25px; fontWeight: 700; }
-.text-headline-lg-mobile { font-size: 26px; lineHeight: 32px; letter-spacing: -0.25px; fontWeight: 700; }
-.text-headline-md { font-size: 22px; lineHeight: 28px; letterSpacing: 0px; fontWeight: 600; }
-.title-lg { font-size: 18px; lineHeight: 24px; letterSpacing: 0px; fontWeight: 600; }
-.title-md { font-size: 16px; lineHeight: 22px; letterSpacing: 0px; fontWeight: 600; }
-.body-lg { font-size: 16px; lineHeight: 24px; letterSpacing: 0px; fontWeight: 400; }
-.body-md { font-size: 14px; lineHeight: 20px; letterSpacing: 0px; fontWeight: 400; }
-.label-lg { font-size: 14px; lineHeight: 20px; letterSpacing: 0.1px; fontWeight: 600; }
-.label-md { font-size: 12px; lineHeight: 16px; letterSpacing: 0.2px; fontWeight: 600; }
-.label-sm { font-size: 11px; lineHeight: 14px; letterSpacing: 0.3px; fontWeight: 500; }
-.mono-lg { font-family: 'Spline Sans Mono', monospace; font-size: 20px; lineHeight: 26px; letterSpacing: 1.5px; fontWeight: 600; }
-.mono-md { font-family: 'Spline Sans Mono', monospace; font-size: 14px; lineHeight: 20px; letterSpacing: 0.5px; fontWeight: 500; }
-
-/* --- Colores y gradientes ------------------------------------------- */
-
-/* Gradientes de marca */
-.bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--color-stops)); }
-.bg-gradient-to-br.from-brand-crimson.to-brand-plum { --color-stops: #9E1935, #311834; }
-.bg-gradient-to-br.lg:bg-gradient-to-br.lg:from-brand-crimson.lg:to-brand-plum { --color-stops: #9E1935, #311834; }
-
-/* Fondo con gradiente para el aside principal */
-.bg-light-surface { background-color: #FFF8F7; }
-.dark\\:bg-dark-surface { background-color: #1C1011; }
-
-/* --- Tarjetas y sombras ------------------------------------------- */
-
-/* Tarjeta de muestra estilo billetera */
-.shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -5px rgba(0, 0, 0, 0.04), 0 16px 12px -8px rgba(0, 0, 0, 0.05); }
-
-/*color-mix in srgb, var(--accent) 70%, black) */
-
-/* --- Material Symbols ------------------------------------------- */
-
-/* Asegurar que los iconos de Material Icons se vean como fuentes, no como imágenes */
-.material-symbols-outlined {
+/* Material Symbols: se renderizan como iconos, nunca como palabras. */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
   display: inline-block;
   width: 1em;
   height: 1em;
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-  font-style: normal;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
   flex-shrink: 0;
 }
 
-/* --- Responsividad ------------------------------------------- */
+/* Animaciones del landing original (Stitch). */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
 
-/* Mobile-first: lg:hidden y lg:flex para desktop */
-.lg\\:hidden { display: block; }
-.lg\\:flex { display: flex; }
-.lg\\:grid { display: grid; }
-.lg\\:grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
-.lg\\:col-span-5 { grid-column: span 5; }
-.lg\\:col-span-7 { grid-column: span 7; }
-.lg\\:max-w-none { max-width: none; }
-.lg\\:rounded-none { border-radius: 0; }
-.lg\\:justify-center { justify-content: center; }
-.lg\\:items-center { align-items: center; }
-.lg\\:p-12 { padding: 3rem; }
+@keyframes floatCard {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
 
-/* --- Utilidades adicionales -------------------------- */
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
 
-/* .container { width: 100%; } */
+.animate-float {
+  animation: floatCard 5s ease-in-out infinite;
+}
 
-/* --- Estructura base -------------------------- */
+.reveal-item {
+  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+}
 
-/* html, body { */
-/*   margin: 0; */
-/*   padding: 0; */
-/*   background: var(--light-background); */
-/*   color: var(--light-on-background); */
-/*   font-family: 'Red Hat Text', 'Instrument Sans', 'Spline Sans Mono', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; */
-/*   -webkit-font-smoothing: antialiased; */
-/*   text-rendering: optimizeLegibility; */
-/* } */
+.reveal-item:hover {
+  transform: translateY(-4px);
+}
 
-/* a { color: inherit; text-decoration: none; } */
-/* img { max-width: 100%; display: block; } */
-/* button, input, select, textarea { font: inherit; } */
+/* Respeta las preferencias de movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float {
+    animation: none;
+  }
+  .reveal-item,
+  .reveal-item:hover {
+    transform: none;
+    transition: none;
+  }
+}
 
-/* --- Sistema de recompensas -------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
-/* Estilos generales para el sistema de sellos */
-/* .stamp-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 10px; } */
-/* .stamp { aspect-ratio: 1; border-radius: 50%; border: 2px dashed var(--line); display: grid; place-items: center; font-weight: 800; color: var(--muted); background: #fbfaf7; font-size: 0.9rem; } */
-/* .stamp.on { border: 2px solid color-mix(in srgb, var(--accent) 70%, black); background: var(--accent); color: #1a1a1a; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12); } */
+/* ==========================================================================
+   Capa de compatibilidad: clases heredadas del sistema anterior, ahora
+   expresadas con los tokens visuales de Google Stitch. Mantiene funcionando
+   las pantallas internas (panel, caja, tarjeta, vitrina, registro) sin
+   reescribir su lógica.
+   ========================================================================== */
 
-/* --- Pase / tarjeta del cliente -------------------------- */
-/* .pass { */
-/*   border-radius: 22px; */
-/*   padding: 22px 18px; */
-/*   background: */
-/*     radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 55%), */
-/*     linear-gradient(160deg, var(--brand), color-mix(in srgb, var(--brand) 78%, black)); */
-/*   color: #fff; */
-/*   box-shadow: var(--shadow); */
-/* } */
-/* .pass .stamp { border-color: rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08); color: rgba(255,255,255,0.7); } */
-/* .pass .stamp.on { border-color: var(--accent); background: var(--accent); color: #1a1a1a; } */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 20px 96px;
+  }
 
-/* --- Feedback de caja -------------------------- */
-/* .flash { border-radius: 18px; padding: 20px; text-align: center; font-weight: 750; animation: pop 0.18s ease-out; } */
-/* .flash-ok { background: #dcfce7; color: #14532d; } */
-/* .flash-err { background: #fee2e2; color: #7f1d1d; } */
-/* @keyframes pop { from { transform: scale(0.97); opacity: 0.6; } to { transform: scale(1); opacity: 1; } } */
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
 
-/* --- PIN pad -------------------------- */
-/* .pin-dots { display: flex; justify-content: center; gap: 14px; margin: 10px 0 18px; } */
-/* .pin-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--line); } */
-/* .pin-dot.on { background: var(--brand); } */
-/* .pinpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } */
-/* .pinpad .btn { min-height: 58px; font-size: 1.25rem; font-weight: 700; } */
+  .between {
+    justify-content: space-between;
+  }
 
-/* --- Footer -------------------------- */
-/* .footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 0.76rem; } */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
 
-/* --- Impresión -------------------------- */
-/* @media print { */
-/*   body { background: #fff; } */
-/*   .no-print { display: none !important; } */
-/* } */
+  .center {
+    text-align: center;
+  }
+
+  .grow {
+    flex: 1 1 auto;
+  }
+
+  /* Tarjetas -------------------------------------------------------------- */
+  .card {
+    background-color: var(--light-surface-container-lowest);
+    border: 1px solid rgba(224, 191, 192, 0.55);
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 12px 30px -12px rgba(49, 24, 52, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--light-on-surface);
+  }
+
+  .card-tight {
+    padding: 14px 16px;
+    border-radius: 16px;
+    gap: 8px;
+  }
+
+  .card-flat {
+    box-shadow: none;
+    background-color: var(--light-surface-container-low);
+    border-color: rgba(224, 191, 192, 0.4);
+  }
+
+  /* Botones --------------------------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out,
+      border-color 120ms ease-out, opacity 120ms ease-out;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background-image: linear-gradient(135deg, var(--light-primary-container), var(--brand-plum));
+    color: #fff;
+    box-shadow: 0 10px 22px -10px rgba(49, 24, 52, 0.55);
+  }
+
+  .btn-primary:hover {
+    opacity: 0.95;
+  }
+
+  .btn-accent {
+    background-color: var(--whatsapp-green);
+    color: #fff;
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    border-color: var(--light-outline-variant);
+    color: var(--light-on-surface);
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--light-surface-container-low);
+  }
+
+  .btn-soft {
+    background-color: var(--light-surface-container-low);
+    color: var(--light-primary);
+  }
+
+  .btn-soft:hover {
+    background-color: var(--light-surface-container);
+  }
+
+  .btn-sm {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Insignias ------------------------------------------------------------- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background-color: var(--light-surface-container);
+    color: var(--light-on-surface-variant);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .badge-brand {
+    background-color: rgba(158, 25, 53, 0.1);
+    color: var(--light-primary);
+  }
+
+  .badge-ok {
+    background-color: rgba(27, 106, 90, 0.12);
+    color: var(--whatsapp-green);
+  }
+
+  .badge-warn {
+    background-color: #fef3c7;
+    color: #92400e;
+  }
+
+  .badge-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+  }
+
+  /* Tipografía ------------------------------------------------------------ */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light-on-surface-variant);
+  }
+
+  .small {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .tiny {
+    font-size: 11px;
+    line-height: 15px;
+  }
+
+  .muted {
+    color: var(--light-on-surface-variant);
+  }
+
+  .strong {
+    font-weight: 600;
+    color: var(--light-on-surface);
+  }
+
+  .label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--light-on-surface-variant);
+  }
+
+  .hint {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--light-on-surface-variant);
+  }
+
+  .error {
+    font-size: 13px;
+    color: var(--light-error);
+  }
+
+  .success {
+    font-size: 13px;
+    color: var(--whatsapp-green);
+  }
+
+  /* Formularios ----------------------------------------------------------- */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--light-outline-variant);
+    background-color: #fff;
+    color: var(--light-on-surface);
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+  }
+
+  .textarea {
+    min-height: 92px;
+    resize: vertical;
+  }
+
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    border-color: var(--light-primary);
+    box-shadow: 0 0 0 3px rgba(122, 0, 34, 0.12);
+  }
+
+  /* Listas ---------------------------------------------------------------- */
+  .list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(224, 191, 192, 0.55);
+  }
+
+  .list-item:last-child {
+    border-bottom: none;
+  }
+
+  /* Pasos y características ---------------------------------------------- */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .step-num {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    background-image: linear-gradient(135deg, var(--light-primary-container), var(--brand-plum));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .feature {
+    background-color: var(--light-surface-container-low);
+    border-radius: 16px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--light-on-surface-variant);
+  }
+
+  .feature b {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--light-on-surface);
+    font-size: 14px;
+  }
+
+  /* Marca ----------------------------------------------------------------- */
+  .logo-img {
+    border-radius: 12px;
+    object-fit: contain;
+  }
+
+  .logo-fallback {
+    border-radius: 12px;
+    background-image: linear-gradient(135deg, var(--brand, #9e1935), var(--brand-plum));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Red Hat Text", sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  /* Pase / tarjeta del cliente ------------------------------------------- */
+  .pass {
+    border-radius: 24px;
+    padding: 22px 20px;
+    border: none;
+    background-image: radial-gradient(120% 120% at 100% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
+      linear-gradient(160deg, var(--brand, #9e1935), var(--brand-plum));
+    color: #fff;
+    box-shadow: 0 20px 40px -18px rgba(49, 24, 52, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pass h2 {
+    color: #fff;
+  }
+
+  .stamp-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 4), 1fr);
+    gap: 10px;
+  }
+
+  .stamp {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 1.5px dashed var(--light-outline-variant);
+    background-color: #fff;
+    color: var(--light-on-surface-variant);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Spline Sans Mono", monospace;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .stamp.on {
+    border: 1.5px solid transparent;
+    background-image: linear-gradient(135deg, var(--light-primary-container), var(--brand-plum));
+    color: #fff;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .pass .stamp {
+    border-color: rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .pass .stamp.on {
+    border-color: #fff;
+    background-image: none;
+    background-color: #fff;
+    color: var(--light-primary);
+  }
+
+  /* Barra de pestañas ----------------------------------------------------- */
+  .tabbar {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(224, 191, 192, 0.6);
+    box-shadow: 0 12px 30px -10px rgba(49, 24, 52, 0.4);
+    backdrop-filter: blur(8px);
+  }
+
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--light-on-surface-variant);
+    transition: background-color 120ms ease-out, color 120ms ease-out;
+  }
+
+  .tab svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tab.active {
+    background-image: linear-gradient(135deg, var(--light-primary-container), var(--brand-plum));
+    color: #fff;
+  }
+
+  /* Caja, escáner y QR ---------------------------------------------------- */
+  .scanner {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #111;
+  }
+
+  .scanner-frame {
+    position: absolute;
+    inset: 12%;
+    border: 2px solid #fff;
+    border-radius: 16px;
+    pointer-events: none;
+  }
+
+  .qr-box {
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 12px;
+    border: 1px solid var(--light-outline-variant);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-box img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Teclado PIN ----------------------------------------------------------- */
+  .pinpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .pinpad .btn {
+    min-height: 56px;
+    font-size: 1.2rem;
+  }
+
+  .pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 10px 0 18px;
+  }
+
+  .pin-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background-color: var(--light-outline-variant);
+  }
+
+  .pin-dot.on {
+    background-color: var(--light-primary);
+  }
+
+  /* Feedback -------------------------------------------------------------- */
+  .flash {
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    font-weight: 700;
+    animation: pop 0.18s ease-out;
+  }
+
+  .flash-ok {
+    background-color: #dcfce7;
+    color: #14532d;
+  }
+
+  .flash-err {
+    background-color: #fee2e2;
+    color: #7f1d1d;
+  }
+
+  /* Cartel / poster ------------------------------------------------------- */
+  .poster {
+    background-color: #fff;
+    border-radius: 24px;
+    padding: 24px;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer {
+    margin-top: 28px;
+    text-align: center;
+    color: var(--light-on-surface-variant);
+    font-size: 12px;
+  }
+
+  /* Modo oscuro ----------------------------------------------------------- */
+  .dark body {
+    background-color: var(--dark-background);
+    color: var(--dark-on-surface);
+  }
+
+  .dark .wrap {
+    color: var(--dark-on-surface);
+  }
+
+  .dark .card {
+    background-color: var(--dark-surface-container);
+    border-color: var(--dark-outline-variant);
+    color: var(--dark-on-surface);
+  }
+
+  .dark .card-flat {
+    background-color: var(--dark-surface-container-high);
+  }
+
+  .dark .muted,
+  .dark .label,
+  .dark .hint,
+  .dark .eyebrow,
+  .dark .small.muted,
+  .dark .tiny {
+    color: var(--dark-on-surface-variant);
+  }
+
+  .dark .strong {
+    color: var(--dark-on-surface);
+  }
+
+  .dark .btn-ghost {
+    border-color: var(--dark-outline-variant);
+    color: var(--dark-on-surface);
+  }
+
+  .dark .btn-ghost:hover {
+    background-color: var(--dark-surface-container-high);
+  }
+
+  .dark .btn-soft {
+    background-color: var(--dark-surface-container-high);
+    color: var(--dark-primary);
+  }
+
+  .dark .badge {
+    background-color: var(--dark-surface-container-high);
+    color: var(--dark-on-surface-variant);
+  }
+
+  .dark .badge-brand {
+    background-color: rgba(255, 178, 183, 0.16);
+    color: var(--dark-primary);
+  }
+
+  .dark .input,
+  .dark .select,
+  .dark .textarea {
+    background-color: var(--dark-surface-container);
+    border-color: var(--dark-outline-variant);
+    color: var(--dark-on-surface);
+  }
+
+  .dark .list-item {
+    border-bottom-color: rgba(89, 65, 66, 0.7);
+  }
+
+  .dark .feature {
+    background-color: var(--dark-surface-container-high);
+    color: var(--dark-on-surface-variant);
+  }
+
+  .dark .feature b {
+    color: var(--dark-on-surface);
+  }
+
+  .dark .stamp {
+    background-color: var(--dark-surface-container);
+    border-color: var(--dark-outline-variant);
+    color: var(--dark-on-surface-variant);
+  }
+
+  .dark .tabbar {
+    background-color: rgba(28, 16, 17, 0.96);
+    border-color: rgba(89, 65, 66, 0.7);
+  }
+
+  .dark .tab {
+    color: var(--dark-on-surface-variant);
+  }
+
+  .dark .qr-box {
+    background-color: #fff;
+  }
+}
+
+/* Impresión */
+@media print {
+  .no-print,
+  .tabbar {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

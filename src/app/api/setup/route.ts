@@ -44,7 +44,9 @@ export async function POST(req: Request) {
       throw new ApiError("Ese enlace ya está ocupado. Prueba con otro, por ejemplo agregando tu ciudad.", 409);
     }
 
-    const expires = new Date(Date.now() + 30 * 86_400_000).toISOString();
+    // Sin período de prueba: el programa queda inactivo hasta que se activa
+    // el plan pagado y coordinado por WhatsApp.
+    const now = new Date().toISOString();
 
     const { data: created, error } = await db()
       .from("tenants")
@@ -61,9 +63,9 @@ export async function POST(req: Request) {
         accent_color: data.accent_color,
         owner_pin_hash: hashPin(data.owner_pin),
         cashier_pin_hash: hashPin(data.cashier_pin),
-        plan_started_at: new Date().toISOString(),
-        plan_expires_at: expires,
-        plan_status: "trial",
+        plan_started_at: now,
+        plan_expires_at: now,
+        plan_status: "expired",
       })
       .select("*")
       .single();

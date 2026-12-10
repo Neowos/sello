@@ -113,7 +113,6 @@ interface Props {
   promotions: PromotionView[];
   justBorn: boolean;
   paymentStatus: string | null;
-  stripeReady: boolean;
 }
 
 function hoursUntilPush(last: string | null): number {
@@ -130,7 +129,6 @@ export function AdminDashboard({
   promotions,
   justBorn,
   paymentStatus,
-  stripeReady,
 }: Props) {
   const router = useRouter();
 
@@ -153,10 +151,6 @@ export function AdminDashboard({
   const [accent, setAccent] = useState(tenant.accent_color);
   const [saveMsg, setSaveMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
-
-  // Plan
-  const [payLoading, setPayLoading] = useState(false);
-  const [payError, setPayError] = useState<string | null>(null);
 
   const pushLockHours = useMemo(() => hoursUntilPush(tenant.last_push_at), [tenant.last_push_at]);
 
@@ -245,28 +239,6 @@ export function AdminDashboard({
     }
   }
 
-  async function renew() {
-    setPayError(null);
-    setPayLoading(true);
-    try {
-      const res = await fetch("/api/billing/checkout", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ slug: tenant.slug }),
-      });
-      const json = (await res.json()) as { ok: boolean; url?: string; error?: string };
-      if (!res.ok || !json.ok || !json.url) {
-        setPayError(json.error ?? "No pudimos abrir el pago.");
-        return;
-      }
-      window.location.href = json.url;
-    } catch {
-      setPayError("No hay conexión. Intenta de nuevo.");
-    } finally {
-      setPayLoading(false);
-    }
-  }
-
   async function logout() {
     await fetch("/api/auth", {
       method: "POST",
@@ -305,16 +277,20 @@ export function AdminDashboard({
           <p className="small" style={{ marginTop: 6 }}>
             Los clientes conservan sus sellos, pero no se pueden sumar nuevos hasta renovar.
           </p>
-          {stripeReady ? (
-            <button className="btn btn-primary" style={{ marginTop: 12 }} onClick={renew} disabled={payLoading}>
-              {payLoading ? "Abriendo pago…" : "Renovar $200 / año"}
-            </button>
-          ) : (
-            <p className="small" style={{ marginTop: 10 }}>
-              Escríbenos para renovar tu plan y reactivarlo hoy mismo.
-            </p>
-          )}
-          {payError ? <div className="error" style={{ marginTop: 10 }}>{payError}</div> : null}
+          <a
+            href={`https://wa.me/50373308795?text=${encodeURIComponent(
+              `Hola, quiero activar el plan de ${tenant.name} en Sello Vitalicio`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+            style={{ marginTop: 12 }}
+          >
+            Activar plan por WhatsApp
+          </a>
+          <p className="small" style={{ marginTop: 10 }}>
+            Coordinamos el pago en dólares USD por WhatsApp y reactivamos tu programa hoy mismo.
+          </p>
         </div>
       ) : null}
 
@@ -555,12 +531,16 @@ export function AdminDashboard({
           })}
           .
         </p>
-        {tenant.plan_active && stripeReady ? (
-          <button className="btn btn-ghost btn-sm" onClick={renew} disabled={payLoading}>
-            {payLoading ? "Abriendo pago…" : "Renovar un año más"}
-          </button>
-        ) : null}
-        {payError ? <div className="error">{payError}</div> : null}
+        <a
+          href={`https://wa.me/50373308795?text=${encodeURIComponent(
+            `Hola, quiero renovar o cambiar el plan de ${tenant.name} en Sello Vitalicio`
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-ghost btn-sm"
+        >
+          Renovar o cambiar plan por WhatsApp
+        </a>
       </section>
 
       <button className="btn btn-ghost" onClick={logout}>
