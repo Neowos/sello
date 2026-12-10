@@ -3,7 +3,19 @@
  * Reflejan 1:1 las tablas de supabase/migrations/0001_init.sql
  */
 
-export type PlanStatus = "6meses" | "1anio" | "3anos" | "vitalicio" | "expired";
+/**
+ * Estados de plan.
+ * `trial` y `active` son valores heredados que aún pueden existir en bases
+ * de datos antiguas; se toleran para no romper la interfaz ni los tipos.
+ */
+export type PlanStatus =
+  | "6meses"
+  | "1anio"
+  | "3anos"
+  | "vitalicio"
+  | "expired"
+  | "trial"
+  | "active";
 export type UserRole = "cliente" | "negocio" | "admin";
 export type Actor = "cashier" | "self" | "system";
 export type SessionRole = "owner" | "cashier";

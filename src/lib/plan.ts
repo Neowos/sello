@@ -17,9 +17,9 @@ export function planLabel(status: string | null | undefined): string {
     case "vitalicio":
       return "Plan vitalicio";
     case "active":
-      return "Plan activo";
+      return "Plan";
     case "trial":
-      return "Sin plan de pago";
+      return "Sin plan";
     case "expired":
       return "Plan vencido";
     default:
