@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PlanStatus } from "@/lib/types";
+import { planBadgeLabel } from "@/lib/plan";
 
 // ---------------------------------------------------------------------------
 // Login del dueño (PIN de 6 dígitos)
@@ -519,7 +520,7 @@ export function AdminDashboard({
         <div className="row between">
           <h2>Tu plan</h2>
           <span className={`badge ${tenant.plan_active ? "badge-ok" : "badge-danger"}`}>
-            {tenant.plan_status}
+            {planBadgeLabel(tenant.plan_status, tenant.plan_active)}
           </span>
         </div>
         <p className="small muted">

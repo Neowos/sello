@@ -12,3 +12,5 @@ certs/
 
 # Repositorio de herramientas de diseño clonado aparte (no es parte de la app)
 stitch-skills/
+.vercel
+.env*

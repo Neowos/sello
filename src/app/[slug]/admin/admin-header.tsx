@@ -4,33 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
-import type { PlanStatus } from "@/lib/types";
+import { planLabel, planSubtitle } from "@/lib/plan";
 
 const WHATSAPP = "https://wa.me/50373308795";
 
-const PLAN_LABEL: Record<PlanStatus, string> = {
-  "6meses": "Plan 6 meses",
-  "1anio": "Plan 1 año",
-  "3anos": "Plan 3 años",
-  vitalicio: "Plan vitalicio",
-  expired: "Plan vencido",
-};
-
-const PLAN_NAME: Record<Exclude<PlanStatus, "expired">, string> = {
-  "6meses": "6 meses",
-  "1anio": "1 año",
-  "3anos": "3 años",
-  vitalicio: "Vitalicio",
-};
-
-function planSubtitle(status: PlanStatus, daysLeft: number, active: boolean): string {
-  if (!active || status === "expired") return "Programa en pausa · activa tu plan por WhatsApp";
-  if (status === "vitalicio") return "Plan vitalicio activo · de por vida";
-  if (daysLeft <= 1) return `${PLAN_LABEL[status]} activo · vence hoy`;
-  if (daysLeft < 31) return `${PLAN_LABEL[status]} activo · ${daysLeft} días restantes`;
-  const months = Math.max(1, Math.round(daysLeft / 30));
-  return `${PLAN_LABEL[status]} activo · ${months} ${months === 1 ? "mes" : "meses"} restantes`;
-}
+const PLAN_OPTIONS = [
+  ["6meses", "6 meses", "$85 USD"],
+  ["1anio", "1 año", "$150 USD"],
+  ["3anos", "3 años", "$200 USD"],
+  ["vitalicio", "Vitalicio", "$700 USD"],
+] as const;
 
 export function AdminHeader({
   slug,
@@ -41,7 +24,7 @@ export function AdminHeader({
 }: {
   slug: string;
   name: string;
-  planStatus: PlanStatus;
+  planStatus: string;
   daysLeft: number;
   active: boolean;
 }) {
@@ -68,9 +51,9 @@ export function AdminHeader({
     router.refresh();
   }
 
-  const wa = (plan: keyof typeof PLAN_NAME, price: string) =>
+  const wa = (label: string, price: string) =>
     `${WHATSAPP}?text=${encodeURIComponent(
-      `Hola, quiero activar el plan ${PLAN_NAME[plan]} (${price}) para ${name}`
+      `Hola, quiero activar el plan ${label} (${price}) para ${name}`
     )}`;
 
   return (
@@ -137,19 +120,12 @@ export function AdminHeader({
             </div>
 
             <div className="flex flex-col gap-1">
-              {(
-                [
-                  ["6meses", "$85 USD"],
-                  ["1anio", "$150 USD"],
-                  ["3anos", "$200 USD"],
-                  ["vitalicio", "$700 USD"],
-                ] as const
-              ).map(([plan, price]) => {
+              {PLAN_OPTIONS.map(([plan, label, price]) => {
                 const isCurrent = planStatus === plan;
                 return (
                   <a
                     key={plan}
-                    href={wa(plan, price)}
+                    href={wa(label, price)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg transition-colors duration-state-change ${
@@ -159,7 +135,7 @@ export function AdminHeader({
                     }`}
                   >
                     <span className={`text-body-md ${isCurrent ? "font-label text-label-md" : "font-body"}`}>
-                      {PLAN_LABEL[plan]}
+                      {label}
                       {isCurrent ? " (Actual)" : ""}
                     </span>
                     <span className="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">
