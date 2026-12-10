@@ -1,8 +1,11 @@
 # SELLO — Recompensas por visitas, listo para vender
 
 Sistema **multi-tenant** de tarjetas de sellos digitales para negocios locales.
-Se vende como **licencia anual de $200 USD por comercio**. El dueño lo opera
-desde su celular, sin web propia, sin equipo técnico y **sin webhooks**.
+Se vende como **licencia por comercio**, con planes de 6 meses ($85 USD),
+1 año ($150 USD), 3 años ($200 USD) y vitalicio ($700 USD). La activación y
+renovación se coordinan por **WhatsApp**; no hay trial ni cobro con Stripe.
+El dueño lo opera desde su celular, sin web propia, sin equipo técnico y
+**sin webhooks**.
 
 - Tarjeta en **Apple Wallet** y **Google Wallet** (contador de sellos en vivo).
 - **Vitrina pública** automática en `/{slug}`.
@@ -20,8 +23,8 @@ desde su celular, sin web propia, sin equipo técnico y **sin webhooks**.
 | Base de datos | Supabase (Postgres + Storage) | Gestionada, backups, RLS, tier gratis para empezar |
 | Pases Apple | `passkit-generator` + APNs (HTTP/2) | Firma estándar `.pkpass`, push nativo |
 | Pases Google | Google Wallet API (Service Account) | LoyaltyClass/Object + JWT “save” |
-| Cobro | Stripe Checkout | Anualidad sin webhooks: confirmación por redirect |
-| Estilos | CSS propio | Sin build extra, fácil de mantener por cualquier modelo |
+| Cobro | WhatsApp (manual) | Altas y renovaciones sin pasarela ni webhooks |
+| Estilos | Tailwind CSS v3 + tokens Stitch | Diseño fiel al sistema de diseño, sin CSS a mano |
 
 > Todo el acceso a datos ocurre en el servidor con la `service_role`. El
 > navegador nunca habla directo con Supabase.
@@ -36,7 +39,8 @@ cp .env.example .env.local      # completa las variables
 ```
 
 1. Crea un proyecto en [Supabase](https://supabase.com).
-2. En **SQL Editor**, ejecuta `supabase/migrations/0001_init.sql`.
+2. En **SQL Editor**, ejecuta `supabase/migrations/0001_init.sql` y luego
+   `supabase/migrations/0002_plan_status_legacy.sql`.
    (Opcional: `supabase/seed.sql` para datos de ejemplo.)
 3. Pon la URL y la `service_role key` en `.env.local`.
 4. Genera un secreto de sesión: `openssl rand -hex 32` → `SESSION_SECRET`.
@@ -141,8 +145,9 @@ docs/                              Arquitectura, BD, venta, Wallet, IA
   no puede leer nada. Solo el servidor (service_role) accede.
 - **Un solo Pass Type ID de Apple y un solo Issuer de Google** para todos los
   comercios: el “tenant” se diferencia por clase/objeto y por slug.
-- **Sin webhooks operativos para el comercio.** Stripe confirma por redirect;
-  Apple llama al web service del pase (eso es interno, no lo configura nadie).
+- **Sin webhooks operativos para el comercio.** La activación y renovación se
+  confirman por WhatsApp; Apple llama al web service del pase (eso es interno,
+  no lo configura nadie).
 - **Pases regenerados al vuelo.** No se guardan archivos `.pkpass`: se firman
   cuando el dispositivo los pide, con los sellos del momento.
 
@@ -150,11 +155,11 @@ docs/                              Arquitectura, BD, venta, Wallet, IA
 
 ## Antes de vender (checklist técnico)
 
-- [ ] Migración aplicada en Supabase de producción.
+- [ ] Migración aplicada en Supabase de producción (`0001` + `0002`).
 - [ ] `SESSION_SECRET` largo y único.
 - [ ] Dominio con HTTPS (Wallet lo exige).
 - [ ] Credenciales Apple + Google cargadas y probadas en un iPhone y un Android.
-- [ ] Stripe con precio anual de $200 y `confirm` verificado.
+- [ ] Activación de plan por WhatsApp probada (6 meses, 1 año, 3 años, vitalicio).
 - [ ] Un negocio de prueba con 2 clientes y un pase instalado en cada teléfono.
 - [ ] Backup automático de Supabase activo.
 

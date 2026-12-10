@@ -386,7 +386,7 @@ begin
   v_base := greatest(now(), t.plan_expires_at);
 
   update tenants
-     set plan_expires_at   = v_base + interval '${v_months} months',
+     set plan_expires_at   = v_base + (v_months || ' months')::interval,
          plan_status       = v_status,
          stripe_session_id = p_session_id,
          plan_price_cents  = v_cents
