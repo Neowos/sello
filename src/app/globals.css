@@ -1,0 +1,228 @@
+/* ==========================================================================
+   SELLO — Sistema visual con Tailwind CSS v3
+   Mobile-first, cada comercio inyecta --brand / --accent.
+   ========================================================================== */
+
+/* 1. Reset y base -------------------------------------------------------- */
+@tailwind base;
+
+/* 2. Componentes y utilidades ---------------------------------------- */
+@tailwind components;
+/* 3. Utilities (clases como bg-, text-, gap-, etc.) ----------------- */
+@tailwind utilities;
+
+/* ==========================================================================
+   Variables CSS personalizadas (paleta del diseño original)
+   ========================================================================== */
+
+:root {
+  --brand-plum: #311834;
+  --brand-crimson: #9E1935;
+  --whatsapp-green: #1B6A5A;
+  --light-primary: #7A0022;
+  --light-on-primary: #FFFFFF;
+  --light-primary-container: #9E1935;
+  --light-on-primary-container: #FFFFFF;
+  --light-secondary: #735474;
+  --light-on-secondary: #FFFFFF;
+  --light-secondary-container: #FED6FC;
+  --light-on-secondary-container: #412744;
+  --light-tertiary: #004237;
+  --light-on-tertiary: #FFFFFF;
+  --light-tertiary-container: #005C4D;
+  --light-on-tertiary-container: #FFFFFF;
+  --light-error: #BA1A1A;
+  --light-on-error: #FFFFFF;
+  --light-error-container: #FFDAD6;
+  --light-on-error-container: #93000A;
+  --light-background: #FFF8F7;
+  --light-on-background: #251819;
+  --light-surface: #FFF8F7;
+  --light-surface-dim: #EDD4D5;
+  --light-surface-bright: #FFFFFF;
+  --light-surface-container-lowest: #FFFFFF;
+  --light-surface-container-low: #FFF0F0;
+  --light-surface-container: #FFE9E9;
+  --light-surface-container-high: #FBE2E3;
+  --light-surface-container-highest: #F6DDDD;
+  --light-on-surface: #251819;
+  --light-surface-variant: #FDDADB;
+  --light-on-surface-variant: #594142;
+  --light-outline: #8C7071;
+  --light-outline-variant: #E0BFC0;
+  --light-inverse-surface: #3C2D2D;
+  --light-inverse-on-surface: #FFECEC;
+  --light-inverse-primary: #FFB2B7;
+  --dark-primary: #FFB2B7;
+  --dark-on-primary: #67001B;
+  --dark-primary-container: #9E1935;
+  --dark-on-primary-container: #FFFFFF;
+  --dark-secondary: #E0BBE0;
+  --dark-on-secondary: #412744;
+  --dark-secondary-container: #5C3F5E;
+  --dark-on-secondary-container: #FED6FC;
+  --dark-tertiary: #8BD4C1;
+  --dark-on-tertiary: #00382E;
+  --dark-tertiary-container: #005C4D;
+  --dark-on-tertiary-container: #FFFFFF;
+  --dark-error: #FFB4AB;
+  --dark-on-error: #690005;
+  --dark-error-container: #93000A;
+  --dark-on-error-container: #FFDAD6;
+  --dark-background: #1C1011;
+  --dark-on-background: #F6DDDD;
+  --dark-surface: #1C1011;
+  --dark-surface-dim: #1C1011;
+  --dark-surface-bright: #453536;
+  --dark-surface-container-lowest: #170B0C;
+  --dark-surface-container-low: #251819;
+  --dark-surface-container: #2A1C1D;
+  --dark-surface-container-high: #352627;
+  --dark-surface-container-highest: #403132;
+  --dark-on-surface: #F6DDDD;
+  --dark-surface-variant: #594142;
+  --dark-on-surface-variant: #E0BFC0;
+  --dark-outline: #A7898B;
+  --dark-outline-variant: #594142;
+  --dark-inverse-surface: #F6DDDD;
+  --dark-inverse-on-surface: #3C2D2D;
+  --dark-inverse-primary: #B12941;
+}
+
+/* --- Tipografía y escalas personalizadas ------------------------------ */
+
+/* Headline y body usando las fuentes del diseño */
+html {
+  font-family: 'Red Hat Text', 'Instrument Sans', 'Spline Sans Mono', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Clases helper para los tokens del diseño */
+.headline { font-family: 'Red Hat Text', sans-serif; font-weight: 700; }
+.body { font-family: 'Instrument Sans', sans-serif; font-weight: 400; }
+.label { font-family: 'Instrument Sans', sans-serif; font-weight: 600; }
+
+/* Tamaños de texto correspondientes al diseño */
+.text-headline-lg-mobile { font-size: 26px; line-height: 32px; letter-spacing: -0.25px; font-weight: 700; }
+.text-display-lg { font-size: 40px; line-height: 46px; letter-spacing: -0.5px; fontWeight: 700; }
+.text-display-lg-mobile { font-size: 30px; line-height: 36px; letter-spacing: -0.25px; fontWeight: 700; }
+.text-headline-lg { font-size: 34px; lineHeight: 40px; letter-spacing: -0.25px; fontWeight: 700; }
+.text-headline-lg-mobile { font-size: 26px; lineHeight: 32px; letter-spacing: -0.25px; fontWeight: 700; }
+.text-headline-md { font-size: 22px; lineHeight: 28px; letterSpacing: 0px; fontWeight: 600; }
+.title-lg { font-size: 18px; lineHeight: 24px; letterSpacing: 0px; fontWeight: 600; }
+.title-md { font-size: 16px; lineHeight: 22px; letterSpacing: 0px; fontWeight: 600; }
+.body-lg { font-size: 16px; lineHeight: 24px; letterSpacing: 0px; fontWeight: 400; }
+.body-md { font-size: 14px; lineHeight: 20px; letterSpacing: 0px; fontWeight: 400; }
+.label-lg { font-size: 14px; lineHeight: 20px; letterSpacing: 0.1px; fontWeight: 600; }
+.label-md { font-size: 12px; lineHeight: 16px; letterSpacing: 0.2px; fontWeight: 600; }
+.label-sm { font-size: 11px; lineHeight: 14px; letterSpacing: 0.3px; fontWeight: 500; }
+.mono-lg { font-family: 'Spline Sans Mono', monospace; font-size: 20px; lineHeight: 26px; letterSpacing: 1.5px; fontWeight: 600; }
+.mono-md { font-family: 'Spline Sans Mono', monospace; font-size: 14px; lineHeight: 20px; letterSpacing: 0.5px; fontWeight: 500; }
+
+/* --- Colores y gradientes ------------------------------------------- */
+
+/* Gradientes de marca */
+.bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--color-stops)); }
+.bg-gradient-to-br.from-brand-crimson.to-brand-plum { --color-stops: #9E1935, #311834; }
+.bg-gradient-to-br.lg:bg-gradient-to-br.lg:from-brand-crimson.lg:to-brand-plum { --color-stops: #9E1935, #311834; }
+
+/* Fondo con gradiente para el aside principal */
+.bg-light-surface { background-color: #FFF8F7; }
+.dark\\:bg-dark-surface { background-color: #1C1011; }
+
+/* --- Tarjetas y sombras ------------------------------------------- */
+
+/* Tarjeta de muestra estilo billetera */
+.shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -5px rgba(0, 0, 0, 0.04), 0 16px 12px -8px rgba(0, 0, 0, 0.05); }
+
+/*color-mix in srgb, var(--accent) 70%, black) */
+
+/* --- Material Symbols ------------------------------------------- */
+
+/* Asegurar que los iconos de Material Icons se vean como fuentes, no como imágenes */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-style: normal;
+  flex-shrink: 0;
+}
+
+/* --- Responsividad ------------------------------------------- */
+
+/* Mobile-first: lg:hidden y lg:flex para desktop */
+.lg\\:hidden { display: block; }
+.lg\\:flex { display: flex; }
+.lg\\:grid { display: grid; }
+.lg\\:grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+.lg\\:col-span-5 { grid-column: span 5; }
+.lg\\:col-span-7 { grid-column: span 7; }
+.lg\\:max-w-none { max-width: none; }
+.lg\\:rounded-none { border-radius: 0; }
+.lg\\:justify-center { justify-content: center; }
+.lg\\:items-center { align-items: center; }
+.lg\\:p-12 { padding: 3rem; }
+
+/* --- Utilidades adicionales -------------------------- */
+
+/* .container { width: 100%; } */
+
+/* --- Estructura base -------------------------- */
+
+/* html, body { */
+/*   margin: 0; */
+/*   padding: 0; */
+/*   background: var(--light-background); */
+/*   color: var(--light-on-background); */
+/*   font-family: 'Red Hat Text', 'Instrument Sans', 'Spline Sans Mono', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; */
+/*   -webkit-font-smoothing: antialiased; */
+/*   text-rendering: optimizeLegibility; */
+/* } */
+
+/* a { color: inherit; text-decoration: none; } */
+/* img { max-width: 100%; display: block; } */
+/* button, input, select, textarea { font: inherit; } */
+
+/* --- Sistema de recompensas -------------------------- */
+
+/* Estilos generales para el sistema de sellos */
+/* .stamp-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 10px; } */
+/* .stamp { aspect-ratio: 1; border-radius: 50%; border: 2px dashed var(--line); display: grid; place-items: center; font-weight: 800; color: var(--muted); background: #fbfaf7; font-size: 0.9rem; } */
+/* .stamp.on { border: 2px solid color-mix(in srgb, var(--accent) 70%, black); background: var(--accent); color: #1a1a1a; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12); } */
+
+/* --- Pase / tarjeta del cliente -------------------------- */
+/* .pass { */
+/*   border-radius: 22px; */
+/*   padding: 22px 18px; */
+/*   background: */
+/*     radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 55%), */
+/*     linear-gradient(160deg, var(--brand), color-mix(in srgb, var(--brand) 78%, black)); */
+/*   color: #fff; */
+/*   box-shadow: var(--shadow); */
+/* } */
+/* .pass .stamp { border-color: rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08); color: rgba(255,255,255,0.7); } */
+/* .pass .stamp.on { border-color: var(--accent); background: var(--accent); color: #1a1a1a; } */
+
+/* --- Feedback de caja -------------------------- */
+/* .flash { border-radius: 18px; padding: 20px; text-align: center; font-weight: 750; animation: pop 0.18s ease-out; } */
+/* .flash-ok { background: #dcfce7; color: #14532d; } */
+/* .flash-err { background: #fee2e2; color: #7f1d1d; } */
+/* @keyframes pop { from { transform: scale(0.97); opacity: 0.6; } to { transform: scale(1); opacity: 1; } } */
+
+/* --- PIN pad -------------------------- */
+/* .pin-dots { display: flex; justify-content: center; gap: 14px; margin: 10px 0 18px; } */
+/* .pin-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--line); } */
+/* .pin-dot.on { background: var(--brand); } */
+/* .pinpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } */
+/* .pinpad .btn { min-height: 58px; font-size: 1.25rem; font-weight: 700; } */
+
+/* --- Footer -------------------------- */
+/* .footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 0.76rem; } */
+
+/* --- Impresión -------------------------- */
+/* @media print { */
+/*   body { background: #fff; } */
+/*   .no-print { display: none !important; } */
+/* } */
